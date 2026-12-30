@@ -1,0 +1,33 @@
+titel: Cluster
+soort: webapp
+volgorde: 2
+kort: Eén app voor alles wat ik bijhoud.
+samenvatting: 'Eén app voor alles wat ik bijhoud: boeken, kleding, geld, bier en reizen.'
+intro: Eén app voor alles wat ik bijhoud, van boeken tot reizen.
+labels: [React Native, Expo, PocketBase]
+technieken: [React Native, Expo, PocketBase]
+rol: { label: Wat ik doe, waarde: Ontwerp en bouw }
+extra: { label: Voor wie, waarde: Voor mezelf }
+status: In aanbouw
+weergave: app
+deelbeeld: ../../assets/deel/cluster.jpg
+beelden:
+  - bron: ../../assets/projecten/cluster-kleding.jpg
+    alt: Kledingscherm met de outfit van vandaag
+    kaartAlt: Cluster, kledingscherm
+  - bron: ../../assets/projecten/cluster-boeken.jpg
+    alt: Boekenscherm met leesvoortgang
+    kaartAlt: Cluster, boekenscherm
+  - bron: ../../assets/projecten/cluster-bier.jpg
+    alt: Bierscherm met een proeflijst
+    kaartAlt: Cluster, bierscherm
+blokken:
+  - kop: Wat erin zit
+    alineas:
+      - 'Vijf modules: boeken, kleding, geld, bier en reizen. Elke module heeft een eigen overzicht en een eigen balk onderin.'
+  - kop: Hoe het werkt
+    alineas:
+      - Navigeren doe je altijd via het menu. De balk onderin is er alleen voor acties, met de plusknop in het midden. Zo kan er later een module bij zonder dat de rest verandert.
+  - kop: Waar het nu staat
+    alineas:
+      - De schermen zijn ontworpen, in licht en donker. Nu bouw ik ze na in React Native.

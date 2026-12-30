@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { soortNaam, type Project } from '../lib/projecten';
+
+interface Props { projecten: Project[] }
+const { projecten } = Astro.props;
+---
+
+<div class="kt-kast">
+  {projecten.map(({ id, data }) => (
+    <a class="kt-stuk kt-stuk--project" href={`/projecten/${id}`}>
+      <div class="kt-vak">
+        {data.weergave === 'app' ? (
+          <div class="kt-ding kt-duo">
+            {data.beelden.slice(0, 2).map((b) => <Image src={b.bron} alt={b.alt} widths={[120, 240]} sizes="112px" />)}
+          </div>
+        ) : (
+          <div class="kt-ding kt-ding--onder">
+            <div class="kt-scherm kt-scherm--vak">
+              <Image src={data.beelden[0].bron} alt={data.beelden[0].alt} widths={[380, 760]} sizes="(min-width: 900px) 350px, 90vw" />
+            </div>
+          </div>
+        )}
+      </div>
+      <div class="kt-stuk__naam">
+        <h3 class="prs-heading-sm">{data.titel}</h3>
+        <span>{soortNaam[data.soort]}</span>
+        <p class="prs-text-muted">{data.kort}</p>
+      </div>
+    </a>
+  ))}
+</div>

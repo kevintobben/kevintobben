@@ -1,0 +1,27 @@
+titel: Hekwerkmeesters
+soort: website
+volgorde: 1
+kort: WordPress-website voor een lokaal hekwerkbedrijf.
+samenvatting: WordPress-website voor een lokaal hekwerkbedrijf. De eigenaar beheert hem zelf en bezoekers vragen via WhatsApp een prijs aan.
+intro: WordPress-website voor een hekwerkbedrijf uit Musselkanaal. Bezoekers zien welke hekken er zijn en vragen direct een prijs aan.
+labels: [WordPress, Gutenberg]
+technieken: [WordPress, Astra, Spectra]
+rol: { label: Wat ik deed, waarde: Ontwerp en bouw }
+extra: { label: Beheer, waarde: Door de eigenaar zelf }
+link: https://hekwerkmeesters.nl
+weergave: website
+beelden:
+  - bron: ../../assets/projecten/hekwerkmeesters.jpg
+    alt: Homepage van Hekwerkmeesters
+    kaartAlt: Homepage van Hekwerkmeesters met een foto van een gaashekwerk
+blokken:
+  - kop: Wat er nodig was
+    alineas:
+      - 'Een site die laat zien wat het bedrijf plaatst: gaashekwerk, dubbelstaafmat, spijlhekwerk en sierhekwerk. En een korte weg naar een offerte, ook voor wie liever appt dan belt.'
+  - kop: Wat ik bouwde
+    alineas:
+      - De site draait op WordPress met Astra en Spectra. Alles is opgebouwd uit gewone Gutenberg-blokken, zodat de eigenaar zelf teksten en foto’s aanpast.
+      - Rechtsonder staat een WhatsApp-knop. Daarmee vraagt een bezoeker vanaf zijn telefoon een prijs aan.
+  - kop: Wat er nu komt
+    alineas:
+      - Een herontwerp. Eerst een klein design system met vaste kleuren, letters en onderdelen, daarna de nieuwe pagina’s.

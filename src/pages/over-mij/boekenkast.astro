@@ -1,0 +1,55 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+import Filter from '../../components/Filter.astro';
+import { boeken, statussen } from '../../data/boeken';
+
+const intro = 'Twee boeken naast elkaar: één om van te leren, één om bij te ontspannen.';
+const planken = (['Nu bezig', 'Nog te lezen'] as const).map((status) => ({
+  status,
+  boeken: boeken.filter((b) => b.status === status),
+}));
+---
+
+<Layout titel="Boekenkast, Kevin Tobben" omschrijving={intro}>
+  <section class="prs-container kt-intro kt-intro--kast">
+    <a class="kt-meer kt-terug" href="/over-mij"><ArrowLeft size={18} stroke-width={1.5} nonScalingStroke aria-hidden="true" /> Over mij</a>
+    <h1 class="prs-heading-display">Boekenkast</h1>
+    <p class="prs-text-lead">{intro}</p>
+    <div class="kt-kast">
+      {planken.map((plank) => (
+        <div class="kt-vak kt-plank-vak">
+          <span class="kt-vak__label">{plank.status}</span>
+          <div class="kt-boeken">
+            {plank.boeken.map(({ titel, auteur, rug = {} }) => (
+              <div
+                class:list={['kt-rug', { 'kt-rug--scheef': rug.scheef }]}
+                style={`--breed:${rug.breed ?? 78}px;--hoog:${rug.hoog ?? 304}px;--rug:${rug.kleur ?? '#1f5c8c'};--letter:${rug.letter ?? '#ffffff'}`}
+              >
+                {titel}<span>{auteur}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="prs-section prs-section--alt">
+    <div class="prs-container">
+      <div class="kt-kop">
+        <h2 class="prs-heading-xl">Alle boeken</h2>
+        <Filter label="Filter op status" opties={statussen} />
+      </div>
+      <div class="kt-rijen">
+        {boeken.map((boek) => (
+          <div class="kt-rij" data-groep={boek.status}>
+            <h3 class="prs-heading-md">{boek.titel}</h3>
+            <p class="prs-text-muted">{boek.auteur}</p>
+            <span>{boek.status}</span>
+          </div>
+        ))}
+        <p class="prs-text-lead kt-leeg" data-leeg hidden>Nog geen boek uit. Het eerste komt hier te staan zodra ik het dichtsla.</p>
+      </div>
+    </div>
+  </section>
+</Layout>

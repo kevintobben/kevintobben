@@ -1,16 +1,63 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/sections/Hero.astro';
-import About from '../components/sections/About.astro';
-import Skills from '../components/sections/Skills.astro';
-import RecentProjects from '../components/sections/RecentProjects.astro';
-import Contact from '../components/sections/Contact.astro';
+import Kast from '../components/Kast.astro';
+import kevin from '../assets/kevin.jpg';
+import { alleProjecten } from '../lib/projecten';
+
+const projecten = await alleProjecten();
+const stack = [
+  { kop: 'Frontend', tags: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Astro', 'Tailwind CSS', 'Sass'] },
+  { kop: 'WordPress', tags: ['WordPress', 'Elementor', 'PHP'] },
+  { kop: 'Tools en hosting', tags: ['Git', 'GitHub', 'Figma', 'Cloudflare', 'Netlify', 'Docker'] },
+];
 ---
 
-<Layout title="Kevin Tobben — Frontend Developer">
-  <Hero />
-  <About />
-  <Skills />
-  <RecentProjects />
-  <Contact />
+<Layout
+  titel="Kevin Tobben, frontend developer"
+  omschrijving="Ik ben Kevin Tobben, frontend developer. Ik bouw websites en webapps die snel, toegankelijk en goed te beheren zijn."
+>
+  <section id="over" class="kt-hero">
+    <div class="prs-container kt-hero__raster">
+      <div>
+        <span class="prs-eyebrow">Over mij</span>
+        <h1 class="prs-heading-display">Front-end<br /><span class="kt-accent">Developer</span></h1>
+        <div class="kt-alineas">
+          <p class="prs-text-lead">Ik ben <strong>Kevin Tobben</strong>, frontend developer. Ik bouw websites en webapps die snel, toegankelijk en goed te beheren zijn.</p>
+          <p class="prs-text-lead">Ik werk met <span class="kt-accent">Astro, React, TypeScript en WordPress</span>.</p>
+          <p class="prs-text-lead">Buiten het werk loop ik hard, luister ik veel house en drum and bass en ben ik graag met vrienden.</p>
+        </div>
+        <div class="kt-hero__acties">
+          <a class="prs-btn" href="/projecten">Bekijk projecten</a>
+          <a class="prs-btn prs-btn--outline" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="kt-hero__beeld">
+        <div class="kt-hero__schaduw" aria-hidden="true"></div>
+        <Image class="kt-hero__foto" src={kevin} alt="Kevin Tobben, lachend, in een zwarte hoodie" widths={[400, 800]} sizes="(min-width: 900px) 380px, 82vw" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section id="techstack" class="prs-section prs-section--alt">
+    <div class="prs-container">
+      <h2 class="prs-heading-xl kt-titel">Mijn tech stack</h2>
+      <div class="prs-grid prs-grid--columns-3 kt-stackrij">
+        {stack.map((groep) => (
+          <div class="prs-card kt-stack">
+            <h3 class="prs-heading-md">{groep.kop}</h3>
+            <div class="prs-cluster kt-tags">{groep.tags.map((t) => <span class="prs-tag">{t}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="kast" class="prs-section">
+    <div class="prs-container">
+      <h2 class="prs-heading-xl kt-titel kt-titel--met-tekst">Projecten uit mijn kast</h2>
+      <p class="prs-text-lead">Open een vak om te kijken wat erin ligt.</p>
+      <Kast projecten={projecten} />
+    </div>
+  </section>
 </Layout>

@@ -1,27 +1,55 @@
 ---
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import '../styles/global.css';
+import '../styles/fonts.css';
+import '../styles/facet.css';
+import '../styles/site.css';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import Kop from '../components/Kop.astro';
+import Contactblok from '../components/Contactblok.astro';
+import Voet from '../components/Voet.astro';
+import standaard from '../assets/deel/standaard.jpg';
 
 interface Props {
-  title: string;
-  description?: string;
+  titel: string;
+  omschrijving: string;
+  beeld?: ImageMetadata;
+  nietIndexeren?: boolean;
 }
 
-const { title, description = 'Kevin Tobben — Frontend Developer' } = Astro.props;
+const { titel, omschrijving, beeld = standaard, nietIndexeren = false } = Astro.props;
+const deel = await getImage({ src: beeld, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
+const url = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site);
+const deelUrl = new URL(deel.src, Astro.site);
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang="nl" data-theme="light">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <title>{title}</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel}</title>
+    <meta name="description" content={omschrijving} />
+    {nietIndexeren ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={omschrijving} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={deelUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Vóór de eerste weergave, zodat de pagina niet flitst.
+      try {
+        if (localStorage.getItem('thema') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
   </head>
-  <body>
-    <Nav />
+  <body id="top" class="kt-page">
+    <Kop />
     <main><slot /></main>
-    <Footer />
+    <Contactblok />
+    <Voet />
   </body>
 </html>

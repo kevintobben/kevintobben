@@ -1,0 +1,26 @@
+titel: GemDash
+soort: webapp
+volgorde: 3
+kort: WordPress-plugin die het beheer rustiger maakt.
+samenvatting: WordPress-plugin die het beheer rustiger maakt voor de eigenaar van de site.
+intro: WordPress-plugin die het beheer rustiger maakt voor de eigenaar van de site.
+labels: [WordPress, PHP]
+technieken: [WordPress, PHP]
+rol: { label: Wat ik doe, waarde: Ontwerp en bouw }
+extra: { label: Voor wie, waarde: Eigenaren van een WordPress-site }
+status: In ontwikkeling
+weergave: plugin
+beelden:
+  - bron: ../../assets/projecten/gemdash.jpg
+    alt: Dashboard van GemDash met aanvragen, snelle acties en sitestatus
+    kaartAlt: GemDash, dashboard in WordPress
+blokken:
+  - kop: Waarom ik dit maak
+    alineas:
+      - Het beheer van WordPress is voor veel eigenaren te druk. Ze willen weten of er een aanvraag binnen is en snel een pagina aanpassen.
+  - kop: Wat het doet
+    alineas:
+      - 'GemDash geeft het inlogscherm, het menu en het dashboard een rustige stijl. Het dashboard laat drie dingen zien: de laatste aanvragen, snelle acties en de status van de site.'
+  - kop: Waar ik van afblijf
+    alineas:
+      - Pagina’s van andere plugins verander ik niet. Een update van zo’n plugin kan daardoor niets stukmaken in de vormgeving.

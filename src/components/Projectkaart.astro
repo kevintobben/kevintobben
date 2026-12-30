@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight } from '@lucide/astro';
+import type { Project } from '../lib/projecten';
+
+interface Props {
+  project: Project;
+  groot?: boolean;
+  /** Niveau van de kop, zodat de koppenvolgorde op de pagina klopt. */
+  kop: 'h2' | 'h3';
+  eerste?: boolean;
+}
+
+const { project, groot = false, kop: Kop, eerste = false } = Astro.props;
+const { titel, samenvatting, labels, weergave, beelden } = project.data;
+const app = weergave === 'app';
+---
+
+<a class:list={['kt-kaart', { 'kt-werk__groot': groot }]} href={`/projecten/${project.id}`}>
+  <div class:list={['kt-kaart__beeld', { 'kt-apps': app, 'kt-plugin': weergave === 'plugin' }]}>
+    {(app ? beelden : beelden.slice(0, 1)).map((b) => (
+      <Image
+        src={b.bron}
+        alt={b.kaartAlt ?? b.alt}
+        widths={app ? [200, 390] : [400, 720, 1100]}
+        sizes={app ? '(min-width: 900px) 200px, 27vw' : '(min-width: 900px) 700px, 100vw'}
+        loading={eerste ? 'eager' : 'lazy'}
+      />
+    ))}
+  </div>
+  <div class="kt-kaart__tekst">
+    <Kop class={Kop === 'h2' ? 'prs-heading-lg' : 'prs-heading-md'}>{titel}</Kop>
+    <p class="prs-text-muted">{samenvatting}</p>
+    <div class="prs-cluster kt-tags">{labels.map((l) => <span class="prs-tag">{l}</span>)}</div>
+    <span class="kt-meer kt-kaart__meer">Bekijk het project <ArrowRight size={18} stroke-width={1.5} nonScalingStroke aria-hidden="true" /></span>
+  </div>
+</a>
