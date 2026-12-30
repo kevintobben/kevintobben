@@ -41,5 +41,3 @@ De zin bovenaan `/projecten` noemt het aantal projecten. Pas die mee aan in `src
 ## Stijl
 
 `src/styles/facet.css` bevat de gebruikte delen van het design system (`prs-`), `src/styles/site.css` de kleurtokens en de eigen onderdelen (`kt-`). Komt er een nieuw Facet-onderdeel bij, kopieer dan ook de bijbehorende regels.
-
-`package.json` zet `@astrojs/language-server` vast op 2.16.16, omdat `astro check` met 2.17.5 crasht. Haal die regel weg zodra een nieuwere versie het doet.
