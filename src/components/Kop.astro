@@ -1,0 +1,115 @@
+---
+import { Menu, Moon, Sun } from '@lucide/astro';
+
+const pad = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const links = [
+  { href: '/', naam: 'Home' },
+  {
+    href: '/projecten',
+    naam: 'Projecten',
+    sub: [
+      { href: '/projecten/websites', naam: 'Websites' },
+      { href: '/projecten/webapps', naam: 'Webapps' },
+    ],
+  },
+  { href: '/over-mij', naam: 'Over mij' },
+];
+
+const attrs = (href: string) => ({
+  href,
+  class: ['prs-topnav__link', (href === '/' ? pad === '/' : pad === href || pad.startsWith(`${href}/`)) && 'is-active']
+    .filter(Boolean)
+    .join(' '),
+  'aria-current': pad === href ? ('page' as const) : undefined,
+});
+---
+
+<header class="prs-topnav">
+  <a class="kt-naam" href="/">Kevin Tobben.</a>
+  <nav class="prs-topnav__links" aria-label="Hoofdmenu">
+    {links.map((l) =>
+      l.sub ? (
+        <div class="kt-sub">
+          <a {...attrs(l.href)}>{l.naam}</a>
+          <div class="kt-sub__menu">
+            <div>{l.sub.map((s) => <a {...attrs(s.href)}>{s.naam}</a>)}</div>
+          </div>
+        </div>
+      ) : (
+        <a {...attrs(l.href)}>{l.naam}</a>
+      ),
+    )}
+  </nav>
+  <div class="prs-topnav__actions">
+    <button type="button" class="prs-icon-btn prs-icon-btn--bare kt-themaknop" aria-label="Donkere weergave">
+      <Moon class="kt-maan" size={20} stroke-width={1.5} nonScalingStroke aria-hidden="true" />
+      <Sun class="kt-zon" size={20} stroke-width={1.5} nonScalingStroke aria-hidden="true" />
+    </button>
+    <button type="button" class="prs-icon-btn prs-topnav__toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobiel-menu">
+      <Menu size={20} stroke-width={1.5} nonScalingStroke aria-hidden="true" />
+    </button>
+  </div>
+  <nav class="prs-topnav__menu" id="mobiel-menu" aria-label="Mobiel menu">
+    {links.map((l) => (
+      <Fragment>
+        <a {...attrs(l.href)}>{l.naam}</a>
+        {l.sub && <div class="kt-sub__mobiel">{l.sub.map((s) => <a {...attrs(s.href)}>{s.naam}</a>)}</div>}
+      </Fragment>
+    ))}
+  </nav>
+</header>
+
+<style is:global>
+  .kt-zon, [data-theme='dark'] .kt-maan { display: none; }
+  [data-theme='dark'] .kt-zon { display: block; }
+</style>
+
+<script>
+  const html = document.documentElement;
+  const nav = document.querySelector<HTMLElement>('.prs-topnav')!;
+
+  // Thema
+  const themaKnop = nav.querySelector<HTMLButtonElement>('.kt-themaknop')!;
+  const benoem = () =>
+    themaKnop.setAttribute('aria-label', html.dataset.theme === 'dark' ? 'Lichte weergave' : 'Donkere weergave');
+  benoem();
+  themaKnop.addEventListener('click', () => {
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    benoem();
+    try {
+      localStorage.setItem('thema', html.dataset.theme);
+    } catch {}
+  });
+
+  // Mobiel menu
+  const menuKnop = nav.querySelector<HTMLButtonElement>('.prs-topnav__toggle')!;
+  const zetMenu = (open: boolean) => {
+    nav.classList.toggle('is-open', open);
+    menuKnop.setAttribute('aria-expanded', String(open));
+  };
+  menuKnop.addEventListener('click', () => zetMenu(!nav.classList.contains('is-open')));
+  nav.querySelector('.prs-topnav__menu')!.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) zetMenu(false);
+  });
+
+  // Uitklapmenu: openen gaat met CSS, sluiten met Escape hier.
+  const sub = nav.querySelector<HTMLElement>('.kt-sub')!;
+  const heropen = () => sub.classList.remove('is-dicht');
+  sub.addEventListener('mouseenter', heropen);
+  sub.addEventListener('mouseleave', heropen);
+  sub.addEventListener('focusout', (e) => {
+    if (!sub.contains(e.relatedTarget as Node | null)) heropen();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (sub.matches(':hover, :focus-within')) {
+      if (sub.contains(document.activeElement)) sub.querySelector('a')!.focus();
+      sub.classList.add('is-dicht');
+    }
+    if (nav.classList.contains('is-open')) {
+      zetMenu(false);
+      menuKnop.focus();
+    }
+  });
+</script>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  label: string;
+  opties: readonly string[];
+}
+const { label, opties } = Astro.props;
+---
+
+<div role="group" aria-label={label} class="prs-cluster kt-tags kt-filter" data-filter>
+  {['Alles', ...opties].map((optie, i) => (
+    <button type="button" class:list={['prs-tag', { 'is-selected': i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'}>{optie}</button>
+  ))}
+</div>
+
+<script>
+  // Verbergt alles met een andere data-groep. Eén filter per pagina.
+  const knoppen = document.querySelectorAll<HTMLButtonElement>('[data-filter] button');
+  knoppen.forEach((knop) =>
+    knop.addEventListener('click', () => {
+      knoppen.forEach((k) => {
+        k.classList.toggle('is-selected', k === knop);
+        k.setAttribute('aria-pressed', String(k === knop));
+      });
+      const keuze = knop.textContent!.trim();
+      let aantal = 0;
+      document.querySelectorAll<HTMLElement>('[data-groep]').forEach((item) => {
+        const zichtbaar = keuze === 'Alles' || item.dataset.groep === keuze;
+        item.style.display = zichtbaar ? '' : 'none';
+        if (zichtbaar) aantal += 1;
+      });
+      const leeg = document.querySelector<HTMLElement>('[data-leeg]');
+      if (leeg) leeg.hidden = aantal > 0;
+      const kast = document.querySelector('.kt-kast--stukken');
+      kast?.classList.toggle('kt-kast--1', aantal === 1);
+      kast?.classList.toggle('kt-kast--2', aantal === 2);
+    }),
+  );
+</script>

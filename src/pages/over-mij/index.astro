@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import kevin from '../../assets/kevin.jpg';
+
+const intro = 'Ik ben Kevin Tobben, frontend developer. Ik bouw websites en webapps die snel, toegankelijk en goed te beheren zijn.';
+---
+
+<Layout titel="Over mij, Kevin Tobben" omschrijving={intro}>
+  <section class="prs-container kt-overmij">
+    <Image src={kevin} alt="Kevin Tobben, lachend, in een zwarte hoodie" widths={[440, 880]} sizes="(min-width: 900px) 440px, 100vw" loading="eager" />
+    <div>
+      <h1 class="prs-heading-display">Over mij</h1>
+      <p class="prs-text-lead">{intro}</p>
+    </div>
+  </section>
+  <section class="prs-section prs-section--alt">
+    <div class="prs-container kt-tekstblokken">
+      <div class="kt-tekstblok">
+        <h2 class="prs-heading-lg">Werk</h2>
+        <p class="prs-text-lead">Ik werk met Astro, React, TypeScript en WordPress. Wat ik daarmee maakte, staat bij <a href="/projecten">mijn projecten</a>.</p>
+      </div>
+      <div class="kt-tekstblok">
+        <h2 class="prs-heading-lg">Buiten het werk</h2>
+        <p class="prs-text-lead">Ik loop hard en ben graag met vrienden. Verder luister ik veel house en drum and bass, lees ik <a href="/over-mij/boekenkast">twee boeken naast elkaar</a> en houd ik bij wat er in <a href="/over-mij/kledingkast">mijn kledingkast</a> hangt.</p>
+      </div>
+    </div>
+  </section>
+</Layout>

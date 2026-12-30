@@ -1,0 +1,50 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import Layout from '../../layouts/Layout.astro';
+import Filter from '../../components/Filter.astro';
+import Tekening from '../../components/Tekening.astro';
+import { kleding, soorten, verlanglijst } from '../../data/kleding';
+
+const intro = 'Streetwear met wat outdoor ertussen. Dit hangt en staat er nu in.';
+const staand = ['sneaker', 'tas'];
+---
+
+<Layout titel="Kledingkast, Kevin Tobben" omschrijving={intro}>
+  <section class="prs-container kt-intro kt-intro--kast">
+    <a class="kt-meer kt-terug" href="/over-mij"><ArrowLeft size={18} stroke-width={1.5} nonScalingStroke aria-hidden="true" /> Over mij</a>
+    <h1 class="prs-heading-display">Kledingkast</h1>
+    <p class="prs-text-lead">{intro}</p>
+    <Filter label="Filter op soort" opties={soorten} />
+    <div class="kt-kast kt-kast--stukken">
+      {kleding.map((stuk) => (
+        <div class="kt-stuk" data-groep={stuk.soort}>
+          <div class:list={['kt-vak', staand.includes(stuk.tekening) ? 'kt-vak--sta' : 'kt-vak--hang']}>
+            {!staand.includes(stuk.tekening) && <div class="kt-stang" aria-hidden="true" />}
+            <Tekening naam={stuk.tekening} />
+          </div>
+          <div class="kt-stuk__naam">
+            <h2 class="prs-heading-sm">{stuk.naam}</h2>
+            {stuk.merk && <span>{stuk.merk}</span>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="prs-section prs-section--alt">
+    <div class="prs-container">
+      <div class="kt-kop">
+        <h2 class="prs-heading-xl">Op de lijst</h2>
+        <p class="prs-text-lead">Wat ik hierna wil kopen.</p>
+      </div>
+      <div class="kt-rijen">
+        {verlanglijst.map((item) => (
+          <div class="kt-rij">
+            <h3 class="prs-heading-md">{item.naam}</h3>
+            <p class="prs-text-muted">{item.toelichting}</p>
+            <span>{item.soort}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

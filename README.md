@@ -18,41 +18,28 @@ Gepassioneerd over moderne web en mobielontwikkeling en het bouwen van gebruiksv
 
 # Over de website
 
-## Structuur
+Astro met TypeScript en gewone CSS, gehost op Cloudflare Workers.
 
 ```
-src/
-├── styles/
-│   └── global.css          ← Design tokens, buttons, utilities
-├── layouts/
-│   └── Layout.astro        ← HTML shell + Nav + Footer
-├── components/
-│   ├── Nav.astro
-│   ├── Footer.astro
-│   ├── ProjectCard.astro
-│   └── sections/
-│       ├── Hero.astro
-│       ├── About.astro
-│       ├── Skills.astro
-│       ├── RecentProjects.astro
-│       └── Contact.astro
-├── data/
-│   └── projects.ts         ← Alle projectdata hier aanpassen
-└── pages/
-    ├── index.astro          ← Homepage (one-pager)
-    └── projecten.astro      ← Alle projecten pagina
+npm run dev      lokaal werken
+npm run check    typecontrole
+npm run build    bouwen naar dist/
 ```
 
-## Kleurenpalet
+## Zelf aanpassen
 
-| Variabele             | Waarde    | Gebruik           |
-|-----------------------|-----------|-------------------|
-| `--color-bg`          | `#0c1d0d` | Achtergrond       ||
-| `--color-accent`      | `#D2FFAA` | Highlight / CTA   |
-| `--color-cta`         | `#F1C0B9` | Section labels    |
-| `--color-text`        | `#efefef` | Bodytekst         |
+| Wat | Waar |
+|---|---|
+| Project toevoegen | een nieuw bestand in `src/content/projecten/`, beelden in `src/assets/projecten/`. De bestandsnaam wordt de route. |
+| Boeken | `src/data/boeken.ts` |
+| Kleding en verlanglijst | `src/data/kleding.ts`, tekeningen in `src/components/Tekening.astro` |
+| Mailadres | `src/data/site.ts` |
+| Doorverwijzingen | `public/_redirects` |
 
-## Typografie
+De zin bovenaan `/projecten` noemt het aantal projecten. Pas die mee aan in `src/pages/projecten/index.astro`.
 
-- **Headlines** → Syne Bold (Google Fonts)
-- **Body / UI** → Outfit (Google Fonts)
+## Stijl
+
+`src/styles/facet.css` bevat de gebruikte delen van het design system (`prs-`), `src/styles/site.css` de kleurtokens en de eigen onderdelen (`kt-`). Komt er een nieuw Facet-onderdeel bij, kopieer dan ook de bijbehorende regels.
+
+`package.json` zet `@astrojs/language-server` vast op 2.16.16, omdat `astro check` met 2.17.5 crasht. Haal die regel weg zodra een nieuwere versie het doet.

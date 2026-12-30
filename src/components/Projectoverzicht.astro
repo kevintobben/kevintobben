@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Projectkaart from './Projectkaart.astro';
+import { alleProjecten, type Project } from '../lib/projecten';
+
+interface Props { soort: Project['data']['soort']; kop: string; intro: string }
+const { soort, kop, intro } = Astro.props;
+const lijst = (await alleProjecten()).filter((p) => p.data.soort === soort);
+---
+
+<Layout titel={`${kop}, Kevin Tobben`} omschrijving={intro} beeld={lijst[0]?.data.deelbeeld ?? lijst[0]?.data.beelden[0].bron}>
+  <section class="prs-container kt-intro kt-intro--overzicht">
+    <h1 class="prs-heading-display">{kop}</h1>
+    <p class="prs-text-lead">{intro}</p>
+    <div class="kt-werk">
+      {lijst.map((p, i) => <Projectkaart project={p} kop="h2" groot eerste={i === 0} />)}
+    </div>
+  </section>
+</Layout>

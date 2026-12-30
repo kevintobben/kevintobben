@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { soortPagina, type Project } from '../lib/projecten';
+
+interface Props { project: Project; volgende: Project }
+const { project, volgende } = Astro.props;
+const { data } = project;
+const terug = soortPagina[data.soort];
+---
+
+<section class="prs-container kt-intro">
+  <a class="kt-meer kt-terug" href={terug.href}><ArrowLeft size={18} stroke-width={1.5} nonScalingStroke aria-hidden="true" /> {terug.naam}</a>
+  <h1 class:list={['prs-heading-display', { 'kt-lang': data.titel.length > 12 }]}>{data.titel}</h1>
+  <p class="prs-text-lead">{data.intro}</p>
+  <dl class="kt-feiten">
+    <div><dt class="prs-text-muted">{data.rol.label}</dt><dd>{data.rol.waarde}</dd></div>
+    <div><dt class="prs-text-muted">Techniek</dt><dd>{data.technieken.join(', ')}</dd></div>
+    <div><dt class="prs-text-muted">{data.extra.label}</dt><dd>{data.extra.waarde}</dd></div>
+    {data.status && <div><dt class="prs-text-muted">Status</dt><dd>{data.status}</dd></div>}
+    {data.link && (
+      <div>
+        <dt class="prs-text-muted">Live</dt>
+        <dd>
+          <a class="kt-live" href={data.link}>{new URL(data.link).hostname} <ArrowUpRight size={18} stroke-width={1.5} nonScalingStroke aria-hidden="true" /></a>
+        </dd>
+      </div>
+    )}
+  </dl>
+  <div class="kt-kast kt-kast--vol">
+    <div class="kt-vak kt-vak--vol kt-podium">
+      {data.weergave === 'app' ? (
+        <div class="kt-apps kt-apps--groot">
+          {data.beelden.map((b) => <Image src={b.bron} alt={b.alt} widths={[200, 390, 780]} sizes="(min-width: 900px) 290px, 27vw" loading="eager" />)}
+        </div>
+      ) : (
+        <div class="kt-scherm kt-scherm--groot">
+          <Image src={data.beelden[0].bron} alt={data.beelden[0].alt} widths={[400, 860, 1280]} sizes="(min-width: 900px) 860px, 90vw" loading="eager" />
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<section class="prs-section prs-section--alt">
+  <div class="prs-container kt-tekstblokken">
+    {data.blokken.map((blok) => (
+      <div class="kt-tekstblok">
+        <h2 class="prs-heading-lg">{blok.kop}</h2>
+        <div class="kt-alineas">{blok.alineas.map((a) => <p class="prs-text-lead">{a}</p>)}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="prs-section">
+  <div class="prs-container">
+    <div class="kt-rijen">
+      <a class="kt-rij" href={`/projecten/${volgende.id}`}>
+        <h2 class="prs-heading-md">{volgende.data.titel}</h2>
+        <p class="prs-text-muted">{volgende.data.kort}</p>
+        <span class="kt-meer">Volgende project <ArrowRight size={18} stroke-width={1.5} nonScalingStroke aria-hidden="true" /></span>
+      </a>
+    </div>
+  </div>
+</section>
